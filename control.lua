@@ -437,7 +437,7 @@ function FilterHelper.add_items_splitter(entity, items)
             if prototypes.item[always_shown_item] then
                 fh_util.add_item_to_table(items, always_shown_item)
             else
-                game.print("FilterHelper: Unknown default item " .. always_shown_item)
+                game.print("FilterHelperExt: Unknown default item " .. always_shown_item)
             end
         end
     end
