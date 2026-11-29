@@ -20,4 +20,4 @@ script.on_event(defines.events.on_gui_click, function(event)
         if handler then handler(event) end
     end
 end)
-script.on_event(defines.events.on_tick, handlers.on_tick)
+script.on_nth_tick(60, handlers.on_nth_tick)

@@ -2,6 +2,7 @@
 Version: 0.3.0
 Date: 2026-11-29
   Changes:
+    - Refresh background filter suggestions every 60 ticks instead of polling every tick (upstream #24); panel clicks still update immediately.
     - Removed the obsolete player-reference migration inherited from the original mod.
     - Reorganized runtime logic into modules with shared constants and explicit storage initialization.
     - Added mod-tagged GUI event dispatch and localized the unknown default item warning.

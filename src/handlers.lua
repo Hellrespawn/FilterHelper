@@ -115,11 +115,11 @@ function M.on_gui_click(event)
     end
 end
 
-function M.on_tick(event)
+function M.on_nth_tick()
     for _, player in pairs(game.players) do
         local player_global = state.get_player(player.index)
         if player_global then
-            update_ui(player_global, event.tick % 60 == 0)
+            update_ui(player_global, true)
         end
     end
 end
