@@ -81,30 +81,29 @@ function M.create_gui(player_global)
         type = "frame",
         name = constants.GUI_MAIN_FRAME,
         anchor = anchor,
-        style = constants.STYLE_CONTENT_FRAME,
+        style = "frame_with_even_paddings",
     }
-    -- limit the height of the relative gui to fit 10 buttons per column
+    -- Limit the height to seven 40-pixel buttons plus the outer padding.
     -- if there are too many buttons, the scroll-pane allows them to be scrolled
     -- to be visible
-    main_frame.style.maximal_height = BUTTONS_PER_COLUMN * 44
+    main_frame.style.maximal_height = (BUTTONS_PER_COLUMN * 40) + 24
     main_frame.style.horizontally_stretchable = false
 
     player_global.elements.main_frame = main_frame
 
     ---@type LuaGuiElement
     local content_frame = main_frame.add {
-        type = "scroll-pane",
+        type = "frame",
         name = constants.GUI_CONTENT_FRAME,
         direction = "vertical",
+        style = "inside_deep_frame",
     }
-    content_frame.style.top_margin = 8
 
     ---@type LuaGuiElement
-    local button_frame = content_frame.add {
-        type = "frame",
-        name = constants.GUI_BUTTON_FRAME,
-        direction = "vertical",
-        style = constants.STYLE_DEEP_FRAME,
+    local scroll_pane = content_frame.add {
+        type = "scroll-pane",
+        name = constants.GUI_SCROLL_PANE,
+        style = constants.STYLE_SCROLL_PANE,
     }
 
     -- use multiple columns if there are lots of buttons so its less
@@ -122,7 +121,7 @@ function M.create_gui(player_global)
     columns = math.max(columns, 1)
 
     ---@type LuaGuiElement
-    local button_table = button_frame.add {
+    local button_table = scroll_pane.add {
         type = "table",
         name = constants.GUI_BUTTON_TABLE,
         column_count = columns,

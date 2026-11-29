@@ -6,12 +6,11 @@ local M = {
     SETTING_UNLOCKED_QUALITIES_ONLY = "fh-show-only-unlocked-qualities",
     ACTION_SELECT = "fh_select_button",
     ACTION_DESELECT = "fh_deselect_button",
-    STYLE_CONTENT_FRAME = "fh_content_frame",
-    STYLE_DEEP_FRAME = "fh_deep_frame",
+    STYLE_SCROLL_PANE = "fh_scroll_pane",
     HOOKS_NAME = "fh_add_items_hooks",
     GUI_MAIN_FRAME = "main_frame",
     GUI_CONTENT_FRAME = "content_frame",
-    GUI_BUTTON_FRAME = "button_frame",
+    GUI_SCROLL_PANE = "scroll_pane",
     GUI_BUTTON_TABLE = "button_table",
 }
 

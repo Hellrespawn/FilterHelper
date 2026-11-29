@@ -2,21 +2,15 @@ local constants = require("src.constants")
 
 local styles = data.raw["gui-style"].default
 
---TODO use styling mod
-styles[constants.STYLE_CONTENT_FRAME] = {
-    type = "frame_style",
-    parent = "frame",
-}
-
-styles[constants.STYLE_DEEP_FRAME] = {
-    type = "frame_style",
-    parent = "slot_button_deep_frame",
-    vertically_stretchable = "on",
-    horizontally_stretchable = "on"
-    -- top_margin = 16,
-    -- left_margin = 8,
-    -- right_margin = 8,
-    -- bottom_margin = 4
+styles[constants.STYLE_SCROLL_PANE] = {
+    type = "scroll_pane_style",
+    parent = "naked_scroll_pane",
+    vertical_flow_style = {
+        type = "vertical_flow_style",
+        vertically_stretchable = "on",
+        horizontally_stretchable = "on",
+    },
+    background_graphical_set = deep_slot_background_tiling(40, 40),
 }
 
 -- In order to override the logic for an entity just add their name pointing to a remote interface in your own mod:
