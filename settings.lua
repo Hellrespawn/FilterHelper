@@ -1,14 +1,16 @@
+local constants = require("src.constants")
+
 data:extend {
     {
         type = "bool-setting",
-        name = "fh-set-filter-on-inserter",
+        name = constants.SETTING_ENABLE_INSERTER_FILTERS,
         setting_type = "runtime-global",
         default_value = true,
         order = "a",
     },
     {
         type = "string-setting",
-        name = "fh-default-item-on-splitter",
+        name = constants.SETTING_SPLITTER_ITEMS,
         allow_blank = true,
         auto_trim = true,
         setting_type = "runtime-global",
@@ -17,14 +19,14 @@ data:extend {
     },
     {
         type = "bool-setting",
-        name = "fh-add-fuel-items",
+        name = constants.SETTING_ADD_FUEL_ITEMS,
         setting_type = "runtime-global",
         default_value = true,
         order = "c",
     },
     {
         type = "bool-setting",
-        name = "fh-show-only-unlocked-qualities",
+        name = constants.SETTING_UNLOCKED_QUALITIES_ONLY,
         setting_type = "runtime-global",
         default_value = false,
         order = "d",

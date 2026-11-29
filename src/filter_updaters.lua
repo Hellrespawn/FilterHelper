@@ -1,4 +1,6 @@
-local fh_util = require("fh_util")
+local constants = require("src.constants")
+local M = {}
+local fh_util = require("src.fh_util")
 
 local function get_storage_inventory(entity)
     local inventory = entity.get_output_inventory()
@@ -18,7 +20,7 @@ local function update_filter_slot(entity, slot, clicked_item)
     local filter_to_set = effective_type == "mining-drill" and clicked_item.name or clicked_item
     entity.set_filter(slot, filter_to_set)
 
-    if effective_type == "inserter" and settings.global["fh-set-filter-on-inserter"].value then
+    if effective_type == "inserter" and settings.global[constants.SETTING_ENABLE_INSERTER_FILTERS].value then
         entity.use_filters = true
     end
 end
@@ -331,7 +333,7 @@ local splitter_filter_updater = {
     end,
 }
 
-return function(entity)
+function M.get_updater(entity)
     for _, updater in pairs { logistic_chest_updater, filtered_inventory_updater, many_filters_updater, one_filter_updater, splitter_filter_updater, fluid_filter_updater } do
         if updater.condition(entity) then
             return {
@@ -349,3 +351,5 @@ return function(entity)
         end
     end
 end
+
+return M

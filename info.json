@@ -1,6 +1,6 @@
 {
     "name": "FilterHelperExt",
-    "version": "0.2.31",
+    "version": "0.3.0",
     "title": "FilterHelperExt",
     "description": "Adds context aware quick select for filter inserters.",
     "author": "Momo, Hellrespawn",
