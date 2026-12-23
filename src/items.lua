@@ -340,6 +340,26 @@ function M.add_items_circuit(entity, items)
     end
 end
 
+local function inserter_connects_to(inserter, entity, endpoint, blocked_flag)
+    local target = inserter[endpoint .. "_target"]
+    if target then
+        return target == entity
+    end
+    -- Frozen entities may have no live target. Use the same positional
+    -- discovery as add_items_inserter, without depending on Space Age.
+    if entity.prototype.has_flag(blocked_flag) then
+        return false
+    end
+    for _, candidate in pairs(inserter.surface.find_entities_filtered {
+        position = inserter[endpoint .. "_position"],
+    }) do
+        if candidate == entity then
+            return true
+        end
+    end
+    return false
+end
+
 ---@param entity LuaEntity
 ---@param items table <string, ItemWithQuality>
 function M.add_items_chest(entity, items)
@@ -353,7 +373,8 @@ function M.add_items_chest(entity, items)
         local area = { { bb.left_top.x - distance, bb.left_top.y - distance }, { bb.right_bottom.x + distance, bb.right_bottom.y + distance } }
 
         for _, inserter in pairs(entity.surface.find_entities_filtered { type = "inserter", area = area }) do
-            if inserter.pickup_target == entity or inserter.drop_target == entity then
+            if inserter_connects_to(inserter, entity, "pickup", "no-automated-item-removal")
+                or inserter_connects_to(inserter, entity, "drop", "no-automated-item-insertion") then
                 M.add_items_inserter(inserter, items, true, entity)
             end
         end
