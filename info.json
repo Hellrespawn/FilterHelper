@@ -1,10 +1,11 @@
 {
     "name": "FilterHelperExt",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "title": "FilterHelperExt",
     "description": "Adds context aware quick select for filter inserters.",
     "author": "Momo, Hellrespawn",
     "factorio_version": "2.1",
+    "dependencies": ["base", "! FilterHelper"],
     "package": {
         "git_publish_branch": "main",
         "sync_portal_details": true
